@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "[n]_q=\\frac{1-q^n}{1-q}",
+      "id": "integer",
+      "lean_fragment": "∑ i ∈ Finset.range n, X ^ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[n]!_q=[1]_q[2]_q\\cdots[n]_q",
+      "id": "factorial",
+      "lean_fragment": "∏ i ∈ Finset.range n, crossedQInteger (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{[a]!_q}{[b]!_q[a-b]!_q}",
+      "id": "quotient",
+      "lean_fragment": "crossedQFactorial n / (crossedQFactorial k * crossedQFactorial (n - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{A}B_q\\geq\\binom{a}b_q, \\binom{D}E_q\\geq\\binom{d}e_q",
+      "id": "indices",
+      "lean_fragment": "B ≤ A → b ≤ a → E ≤ D → e ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha_k\\geq\\beta_k",
+      "id": "order",
+      "lean_fragment": "∀ d : ℕ, g.coeff d ≤ f.coeff d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{A}B_q\\geq\\binom{a}b_q, \\binom{D}E_q\\geq\\binom{d}e_q",
+      "id": "given",
+      "lean_fragment": "crossedDominates F G → crossedDominates H I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two polynomials of equal degree",
+      "id": "degree",
+      "lean_fragment": "(F * H).natDegree = (G * I).natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are actually polynomials in",
+      "id": "exact",
+      "lean_fragment": "∀ R S : ℚ[X], F = R * I → G = S * H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\binom{A}B_q\\binom{D}E_q-\\binom{a}b_q\\binom{d}e_q}{\\binom{D}E_q\\binom{d}e_q}\\geq0",
+      "id": "result",
+      "lean_fragment": "∀ t : ℕ, 0 ≤ (R - S).coeff t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-016bbfb69e0649d57863a15b30414e2a73c48bb6",
+  "reading": {
+    "en": {
+      "contribution": "The hypotheses give a numerator with nonnegative coefficients. Can exact division by the product of the two Gaussian polynomials introduce a negative coefficient?",
+      "credit": "T. Amdeberhan posed the question on MathOverflow and specified both polynomial quotients in revision two. Wolfgang reported numerical tests in comment 1109460. Tewodros Amdeberhan and David Callan recall the binary word formula for Gaussian polynomials.",
+      "motivation": "Products combine coefficients by convolution. Reversing a convolution can change the signs. This question asks what the special form of the four factors forces.",
+      "statement": "Let $q$ be an indeterminate. For integers $r\\ge1$ set $[r]_q=1+q+\\cdots+q^{r-1}$. For $a\\ge0$ put $[a]!_q=\\prod_{r=1}^a[r]_q$, with $[0]!_q=1$. For integers $0\\le b\\le a$, define the Gaussian binomial polynomial\n$$C(a,b)=\\frac{[a]!_q}{[b]!_q[a-b]!_q}.$$\nFor polynomials in $q$, write $U\\succeq V$ if every coefficient of $U-V$ is nonnegative.\nChoose four pairs of nonnegative integers with each lower index at most its upper index and put\n$$F=C(A,B),\\quad G=C(a,b),\\quad H=C(D,E),\\quad I=C(d,e).$$\nSuppose that\n$$F\\succeq G,\\qquad H\\succeq I,\\qquad \\deg(FH)=\\deg(GI).$$\nAssume also that $F/I$ and $G/H$ are both polynomials in $q$. Is it always true that\n$$\\frac{FH-GI}{HI}=\\frac{F}{I}-\\frac{G}{H}\\succeq 0\\,?$$",
+      "title": "Is the difference of these two polynomial quotients of Gaussian binomials coefficientwise nonnegative?"
+    },
+    "zh": {
+      "contribution": "题设保证分子的系数非负。用两个高斯多项式的乘积整除这个分子后，会不会出现负系数？",
+      "credit": "T. Amdeberhan 在 MathOverflow 提出此问，在第二版明确要求两个商都是多项式。Wolfgang 在评论 1109460 中报告了数值实验。高斯多项式的二元词公式可参见 Tewodros Amdeberhan 与 David Callan 的文章。",
+      "motivation": "多项式相乘时，系数按卷积相加。反过来做除法时，系数的符号可能改变。这里要看四个因子都取高斯二项式能否保证商之差的系数非负。",
+      "statement": "设 $q$ 是不定元。对整数 $r\\ge1$，令 $[r]_q=1+q+\\cdots+q^{r-1}$。 对 $a\\ge0$，令 $[a]!_q=\\prod_{r=1}^a[r]_q$，其中 $[0]!_q=1$。 对整数 $0\\le b\\le a$，定义高斯二项式多项式\n$$C(a,b)=\\frac{[a]!_q}{[b]!_q[a-b]!_q}.$$\n对关于 $q$ 的两个多项式，若 $U-V$ 的每个系数都非负，就记 $U\\succeq V$。\n取四对非负整数，每对的下标都不超过上标，记\n$$F=C(A,B),\\quad G=C(a,b),\\quad H=C(D,E),\\quad I=C(d,e).$$\n假设\n$$F\\succeq G,\\qquad H\\succeq I,\\qquad \\deg(FH)=\\deg(GI).$$\n再假设 $F/I$ 与 $G/H$ 都是关于 $q$ 的多项式。是否总有\n$$\\frac{FH-GI}{HI}=\\frac{F}{I}-\\frac{G}{H}\\succeq 0\\,?$$",
+      "title": "满足两组比较和等次数条件时，高斯二项式的两个多项式商之差是否逐系数非负？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-193827-585E-GaussianBinomialQuotientDifference",
+  "review_scope": {
+    "boundary_cases": "An endpoint index gives the polynomial one. All four factors have constant coefficient one, so neither denominator is zero. Equalities are allowed, including identical quotients. Missing coefficients are zero.",
+    "correspondence": {
+      "conclusion": "For every exponent the coefficient in the first quotient minus that in the second is nonnegative.",
+      "correspondence": "The finite geometric sum and factorial product implement the source definitions. All natural subtractions are exact at the allowed indices. The word expansion gives polynomiality of the binomials and their integer coefficients. Their denominators have constant coefficient one. Rational polynomial division gives the same quotients as over any extension when exact. Since the four polynomials are nonzero, the natural degrees are the usual degrees and the two quotient witnesses are unique when they exist. Universal quantification over witnesses with the stated identities restricts the conclusion precisely to pairs of exact divisions. Clearing the common denominator HI gives FH minus GI in the order used in the post. The comparison is performed at each exponent.",
+      "definitions": "All indices are natural numbers, including zero. Each lower index is bounded by its own upper index. The quotients are exact polynomial quotients. The comparison includes every natural exponent.",
+      "hypotheses": "The four index bounds ensure the factorials are defined. Both coefficientwise inequalities and equality of the degrees of the products are explicit. The two exact factorizations implement the added hypothesis of the second version.",
+      "reviewer": "site-review-8FIz2JDyhKUG0iXz2fkMjKWyqQBm5e0nN837ZrWF4QU",
+      "scope": "An endpoint index gives the polynomial one. All four factors have constant coefficient one, so neither denominator is zero. Equalities are allowed, including identical quotients. Missing coefficients are zero.",
+      "source_statement": "Let $q$ be an indeterminate. For integers $r\\ge1$ set $[r]_q=1+q+\\cdots+q^{r-1}$. For $a\\ge0$ put $[a]!_q=\\prod_{r=1}^a[r]_q$, with $[0]!_q=1$. For integers $0\\le b\\le a$, define the Gaussian binomial polynomial\n$$C(a,b)=\\frac{[a]!_q}{[b]!_q[a-b]!_q}.$$\nFor polynomials in $q$, write $U\\succeq V$ if every coefficient of $U-V$ is nonnegative.\nChoose four pairs of nonnegative integers with each lower index at most its upper index and put\n$$F=C(A,B),\\quad G=C(a,b),\\quad H=C(D,E),\\quad I=C(d,e).$$\nSuppose that\n$$F\\succeq G,\\qquad H\\succeq I,\\qquad \\deg(FH)=\\deg(GI).$$\nAssume also that $F/I$ and $G/H$ are both polynomials in $q$. Is it always true that\n$$\\frac{FH-GI}{HI}=\\frac{F}{I}-\\frac{G}{H}\\succeq 0\\,?$$"
+    },
+    "dependencies": "Rational polynomials, coefficient extraction, finite sums and products, polynomial division and the word formula on page one of Gaussian Inequality.",
+    "domains": "All indices are natural numbers, including zero. Each lower index is bounded by its own upper index. The quotients are exact polynomial quotients. The comparison includes every natural exponent.",
+    "nonvacuity": "With row four at index one for F and G and row two at index one for H and I, both quotients are one plus the square of the indeterminate. The second example in the notes has three strictly positive coefficients in the difference.",
+    "preparer": "site-publication-016bbfb69e0649d57863a15b30414e2a73c48bb6",
+    "reviewer": "site-review-8FIz2JDyhKUG0iXz2fkMjKWyqQBm5e0nN837ZrWF4QU",
+    "source_sha256": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092",
+    "target_digest": "cfe94f0ab8deef31fbf90f0c3a3e7c07510624390c6a18675e595b5e9b3e1596"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. Amdeberhan"
+    ],
+    "locator": "MathOverflow question 430710, revision two, from the opening definitions through the final displayed inequality.",
+    "path": "README.md",
+    "prior_credit": "T. Amdeberhan posed the question on MathOverflow and specified both polynomial quotients in revision two. Wolfgang reported numerical tests in comment 1109460. Tewodros Amdeberhan and David Callan recall the binary word formula for Gaussian polynomials.",
+    "revision": "016bbfb69e0649d57863a15b30414e2a73c48bb6",
+    "sha256": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092"
+  },
+  "source_digest": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092",
+  "sources": {
+    "README.md": {
+      "sha256": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.FieldDivision\nimport Mathlib.Algebra.Order.Field.Rat\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen Polynomial\n\nnoncomputable def crossedQInteger (n : ℕ) : ℚ[X] :=\n  ∑ i ∈ Finset.range n, X ^ i\n\nnoncomputable def crossedQFactorial (n : ℕ) : ℚ[X] :=\n  ∏ i ∈ Finset.range n, crossedQInteger (i + 1)\n\nnoncomputable def crossedGaussian (n k : ℕ) : ℚ[X] :=\n  crossedQFactorial n / (crossedQFactorial k * crossedQFactorial (n - k))\n\ndef crossedDominates (f g : ℚ[X]) : Prop :=\n  ∀ d : ℕ, g.coeff d ≤ f.coeff d\n\ndef wishpool_target_prop : Prop :=\n  ∀ A B a b D E d e : ℕ, B ≤ A → b ≤ a → E ≤ D → e ≤ d →\n    let F := crossedGaussian A B\n    let G := crossedGaussian a b\n    let H := crossedGaussian D E\n    let I := crossedGaussian d e\n    crossedDominates F G → crossedDominates H I →\n    (F * H).natDegree = (G * I).natDegree →\n    ∀ R S : ℚ[X], F = R * I → G = S * H →\n      ∀ t : ℕ, 0 ≤ (R - S).coeff t\n",
+    "state": "preparing",
+    "target_digest": "cfe94f0ab8deef31fbf90f0c3a3e7c07510624390c6a18675e595b5e9b3e1596"
+  },
+  "target_id": "proposition"
+}
