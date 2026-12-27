@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-193827-585E-GaussianBinomialQuotientDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cfe94f0ab8deef31fbf90f0c3a3e7c07510624390c6a18675e595b5e9b3e1596",
+      "source": {
+        "revision": "016bbfb69e0649d57863a15b30414e2a73c48bb6",
+        "path": "README.md",
+        "sha256": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092",
+        "authors": [
+          "T. Amdeberhan"
+        ],
+        "locator": "MathOverflow question 430710, revision two, from the opening definitions through the final displayed inequality.",
+        "prior_credit": "T. Amdeberhan posed the question on MathOverflow and specified both polynomial quotients in revision two. Wolfgang reported numerical tests in comment 1109460. Tewodros Amdeberhan and David Callan recall the binary word formula for Gaussian polynomials."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $q$ be an indeterminate. For integers $r\\ge1$ set $[r]_q=1+q+\\cdots+q^{r-1}$. For $a\\ge0$ put $[a]!_q=\\prod_{r=1}^a[r]_q$, with $[0]!_q=1$. For integers $0\\le b\\le a$, define the Gaussian binomial polynomial\n$$C(a,b)=\\frac{[a]!_q}{[b]!_q[a-b]!_q}.$$\nFor polynomials in $q$, write $U\\succeq V$ if every coefficient of $U-V$ is nonnegative.\nChoose four pairs of nonnegative integers with each lower index at most its upper index and put\n$$F=C(A,B),\\quad G=C(a,b),\\quad H=C(D,E),\\quad I=C(d,e).$$\nSuppose that\n$$F\\succeq G,\\qquad H\\succeq I,\\qquad \\deg(FH)=\\deg(GI).$$\nAssume also that $F/I$ and $G/H$ are both polynomials in $q$. Is it always true that\n$$\\frac{FH-GI}{HI}=\\frac{F}{I}-\\frac{G}{H}\\succeq 0\\,?$$",
+          "title": "Is the difference of these two polynomial quotients of Gaussian binomials coefficientwise nonnegative?",
+          "value": "The hypotheses give a numerator with nonnegative coefficients. Can exact division by the product of the two Gaussian polynomials introduce a negative coefficient?"
+        },
+        "zh": {
+          "statement": "设 $q$ 是不定元。对整数 $r\\ge1$，令 $[r]_q=1+q+\\cdots+q^{r-1}$。 对 $a\\ge0$，令 $[a]!_q=\\prod_{r=1}^a[r]_q$，其中 $[0]!_q=1$。 对整数 $0\\le b\\le a$，定义高斯二项式多项式\n$$C(a,b)=\\frac{[a]!_q}{[b]!_q[a-b]!_q}.$$\n对关于 $q$ 的两个多项式，若 $U-V$ 的每个系数都非负，就记 $U\\succeq V$。\n取四对非负整数，每对的下标都不超过上标，记\n$$F=C(A,B),\\quad G=C(a,b),\\quad H=C(D,E),\\quad I=C(d,e).$$\n假设\n$$F\\succeq G,\\qquad H\\succeq I,\\qquad \\deg(FH)=\\deg(GI).$$\n再假设 $F/I$ 与 $G/H$ 都是关于 $q$ 的多项式。是否总有\n$$\\frac{FH-GI}{HI}=\\frac{F}{I}-\\frac{G}{H}\\succeq 0\\,?$$",
+          "title": "满足两组比较和等次数条件时，高斯二项式的两个多项式商之差是否逐系数非负？",
+          "value": "题设保证分子的系数非负。用两个高斯多项式的乘积整除这个分子后，会不会出现负系数？"
+        }
+      }
+    }
+  }
 }
