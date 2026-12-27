@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to one the sum is the constant one. At zero the empty sum is zero.",
+      "clause": "integer",
+      "conclusion": "The sum denotes the polynomial that gives the displayed quotient after cancellation of 1-q.",
+      "definitions": "The finite sum uses exactly the powers zero through n minus one, which is the geometric quotient.",
+      "dependencies": "Multiplication by 1-q telescopes the finite sum to 1-q to the power n, with the power on q.",
+      "hypotheses": "The factorial invokes this definition only on arguments at least one.",
+      "nonvacuity": "For n equal to two the definition yields one plus q, a nonconstant denominator factor.",
+      "quantifiers": "The argument n of each q-integer is a natural number, and q is the polynomial indeterminate.",
+      "scope_and_credit": "The first displayed definition in the fixed revision supplies this geometric polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product at index zero is one. At index two it is one times one plus q.",
+      "clause": "factorial",
+      "conclusion": "The n-th factor is the q-integer of n and occurs once when n is positive.",
+      "definitions": "Multiplying the positive q-integers gives the factorial in the source's increasing-index convention.",
+      "dependencies": "Each positive q-integer has constant coefficient one, so their product is a nonzero polynomial.",
+      "hypotheses": "A zero factorial index is permitted; its range has no factors.",
+      "nonvacuity": "The term at i equal to one in the factorial of two contributes the factor one plus q.",
+      "quantifiers": "The product ranges over the first n integers after shifting the zero-based finite range by one.",
+      "scope_and_credit": "The opening display and the subsequent zero convention in the original revision are both covered.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero or n the quotient is one, including the pair zero and zero.",
+      "clause": "quotient",
+      "conclusion": "This division is exact for Gaussian binomials, giving the same polynomial as the factorial ratio.",
+      "definitions": "The rational polynomial Euclidean quotient uses the factorial of the lower index and that of the difference.",
+      "dependencies": "The binary-word inversion sum on page one of Gaussian Inequality identifies the factorial ratio as a polynomial.",
+      "hypotheses": "The index guards make the natural subtraction in n minus k equal to the source's nonnegative difference.",
+      "nonvacuity": "At the pair four and two the quotient expands to one plus q plus twice q squared plus q cubed plus q to the fourth.",
+      "quantifiers": "The definition is applied at four pairs of natural indices with the lower index at most the upper one.",
+      "scope_and_credit": "The factorial ratio is in the original post; the binary-word explanation is separately credited as background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A lower index equal to zero or to its upper index is allowed in every pair.",
+      "clause": "indices",
+      "conclusion": "Exactly the four Gaussian binomials in the original display are used in both comparisons and quotients.",
+      "definitions": "Each adjacent upper and lower pair is interpreted in the corresponding Gaussian binomial.",
+      "dependencies": "The bounds give the usual domain of the factorial quotient and avoid negative factorial indices.",
+      "hypotheses": "There are four separate bounds and no strict positivity or strict inequality between pairs.",
+      "nonvacuity": "The pairs (16,2), (16,2), (4,2), (5,1) satisfy all four natural bounds.",
+      "quantifiers": "All eight indices are universally quantified before the comparisons, degree equality and quotient premises.",
+      "scope_and_credit": "The wording and order preserve the four pairs of indices in the fixed second revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Above the degree of both polynomials the condition is zero less than or equal to zero.",
+      "clause": "order",
+      "conclusion": "The pointwise comparison is equivalent to nonnegativity of every coefficient of f minus g.",
+      "definitions": "The g coefficient is bounded above by the f coefficient in the usual order on rational numbers.",
+      "dependencies": "The coefficient of a difference is the difference of the two coefficients at that degree.",
+      "hypotheses": "There is no strictness requirement at any index and no restriction to the common support.",
+      "nonvacuity": "The Gaussian binomial at four and two exceeds the one at five and one at exponent two only.",
+      "quantifiers": "For each comparison, the order tests every natural exponent, including absent terms.",
+      "scope_and_credit": "The second paragraph of the original post defines comparison using exactly these two coefficient sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of F and G is explicitly admissible under the source's non-strict comparison.",
+      "clause": "given",
+      "conclusion": "Both comparisons hold when F equals G and H minus I has nonnegative coefficients.",
+      "definitions": "The first comparison is F against G and the second is H against I in that order.",
+      "dependencies": "Both hypotheses use the preceding coefficientwise order, without changing it to pointwise evaluation.",
+      "hypotheses": "Neither comparison requires strictness or imposes an ordering of the two quotient polynomials.",
+      "nonvacuity": "With the first two binomials equal at upper index sixteen and lower index two, the remaining difference is the degree two monomial.",
+      "quantifiers": "Both comparisons apply to the same four polynomials constructed from the universally chosen indices.",
+      "scope_and_credit": "The first sentence of the question supplies those two comparisons in the same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all four polynomials are one the two product degrees are both zero.",
+      "clause": "degree",
+      "conclusion": "Equality of the two product degrees is a premise; equality of the two factors is not required.",
+      "definitions": "The natural degree of F times H is compared with the natural degree of G times I.",
+      "dependencies": "The leading coefficients are nonzero and degrees add for products of nonzero rational polynomials.",
+      "hypotheses": "The factors are nonzero Gaussian polynomials, so the zero-polynomial degree convention has no effect.",
+      "nonvacuity": "At the checked witness, the F and G degrees are 28 and the H and I degrees are four, giving 32 on each side.",
+      "quantifiers": "The degree condition is imposed on the two products for each choice of the four Gaussian polynomials.",
+      "scope_and_credit": "The fixed text explicitly attaches equal degree to the two products before discussing the quotients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a denominator is the constant one its associated witness is the corresponding numerator.",
+      "clause": "exact",
+      "conclusion": "The nonzero denominators imply uniqueness, so ranging over witnesses is equivalent to assuming both exact quotients exist.",
+      "definitions": "F equals R times I and G equals S times H encode the two quotient polynomial assertions.",
+      "dependencies": "Polynomial cancellation against the nonzero Gaussian factors identifies R with F over I and S with G over H.",
+      "hypotheses": "Both multiplication identities are required before testing the sign, with crosses I and H in that order.",
+      "nonvacuity": "In the verified example the first quotient is the even-power sum through degree fourteen times the sum of powers at zero, five and ten.",
+      "quantifiers": "The conclusion applies to all polynomial witnesses R and S satisfying their respective identities.",
+      "scope_and_credit": "Revision two explicitly demands polynomiality of both ratios separately; this is the extra premise being preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If R and S coincide, every difference coefficient is zero, including indices outside their supports.",
+      "clause": "result",
+      "conclusion": "It asserts that each rational coefficient of the specified difference is at least zero.",
+      "definitions": "The coefficient of R minus S encodes that of the final quotient after combining its fractions.",
+      "dependencies": "Multiplying the quotient difference by the product of the two nonzero denominators gives the source numerator.",
+      "hypotheses": "The sign test follows only under both exact product identities and all earlier comparison and degree hypotheses.",
+      "nonvacuity": "At the checked input the q cubed coefficient is zero in R and one in S, so their difference is negative one.",
+      "quantifiers": "The final universal quantifier tests every nonnegative integer exponent of R minus S.",
+      "scope_and_credit": "The final display of the original open question asks for precisely this nonnegativity, whose answer is negative.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ac436210d70029a179ed478fafb05cfe6fd94aa8db4a90614356f3e040fe5fe",
+  "repository": "lean4human/L4H-20261227-193827-585E-GaussianBinomialQuotientDifference",
+  "reviewer_operation": "site-review-8FIz2JDyhKUG0iXz2fkMjKWyqQBm5e0nN837ZrWF4QU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target defines the three polynomial constructions and the coefficient order, quantifies all four valid index pairs, imposes both source comparisons and equality of product degrees, then encodes exact polynomial division by two identities. Their nonzero Gaussian factors identify the final displayed fraction with R minus S, whose coefficient sign is tested at every exponent.",
+  "source_digest": "cd43b705081f499c7aaadf5a79eab216e0d98e07c749f4710f66b02c56923092",
+  "target_id": "proposition"
+}
